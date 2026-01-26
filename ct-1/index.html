@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      table {
+        border-collapse: collapse;
+      }
+
+      td {
+        border: 1px solid black;
+      }
+    </style>
+  </head>
+  <body>
+    <table></table>
+    <button onclick="foo()">Добавить число</button>
+  </body>
+  <script>
+    let count = 0;
+    let numbers = Array.from({ length: 30 }, () =>
+      Math.floor(Math.random() * 100),
+    );
+    console.log(numbers);
+    let table = document.body.firstElementChild;
+    table.innerHTML = `<tr>
+            <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>`;
+
+    table = table.firstElementChild;
+    let i = 0;
+    for (let row of table.rows) {
+      for (let td of row.cells) {
+        td.textContent = numbers[i];
+        console.log(i);
+        console.log(numbers[i]);
+        if (numbers[i] >= 50) {
+          td.style.backgroundColor = "red";
+        }
+        i = i + 1;
+      }
+    }
+
+    function getRandomInt(max) {
+      return Math.floor(Math.random() * max);
+    }
+    function getRandomIntInclusive(min, max) {
+      min = Math.ceil(min);
+      max = Math.floor(max);
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    let num = getRandomIntInclusive(1, 100);
+    let pos;
+    function foo() {
+      let randomNum = getRandomIntInclusive(1, 100);
+
+      let colorStyle = "";
+      if (randomNum > 50) {
+        colorStyle = 'style="background-color: red;"';
+      }
+
+      switch (count) {
+        case 0: {
+          table.innerHTML += `<tr></tr>`;
+          pos = table.lastElementChild;
+          console.log(pos);
+          pos.innerHTML += `<td ${colorStyle}>${randomNum}</td>`;
+          count++;
+          console.log(count);
+          break;
+        }
+        case 5: {
+          pos.innerHTML += `<td ${colorStyle}>${randomNum}</td>`;
+          count = 0;
+          console.log(count);
+          break;
+        }
+        default: {
+          pos.innerHTML += `<td ${colorStyle}>${randomNum}</td>`;
+          count++;
+          console.log(count);
+          break;
+        }
+      }
+    }
+    
+  </script>
+</html>
